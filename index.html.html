@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Night</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+transform:rotate(45deg);
+animation:float 6s infinite ease-in;
+}
+
+.heart::before,
+.heart::after{
+content:"";
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+border-radius:50%;
+}
+
+.heart::before{
+top:-10px;
+left:0;
+}
+
+.heart::after{
+left:-10px;
+top:0;
+}
+
+@keyframes float{
+0%{transform:translateY(0) rotate(45deg);opacity:1;}
+100%{transform:translateY(-100vh) rotate(45deg);opacity:0;}
+}
+
+/* Glass Card */
+.card{
+width:350px;
+padding:40px;
+text-align:center;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+box-shadow:0 8px 32px rgba(0,0,0,0.2);
+color:white;
+animation:fadeIn 2s;
+}
+
+.card h1{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.card p{
+opacity:0.9;
+margin-bottom:25px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+font-weight:bold;
+cursor:pointer;
+transition:0.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px white;
+}
+
+.message{
+margin-top:20px;
+font-size:18px;
+display:none;
+animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts Container -->
+<div id="hearts"></div>
+
+<!-- Valentine Card -->
+<div class="card">
+<h1>Lovely Day Special ❤️</h1>
+<p>I LOVE YOU SOO MUCH CUTIE</p>
+
+<button onclick="showMessage()">Open Surprise</button>
+
+<div class="message" id="msg"><b>
+💖 Dil krta ha aapko hi dekhta rahu 
+Ki aapki vo najre 
+Jase hi kuch kahene ki kosis kru bhul jau vo baate jo kahena chata 
+Jee aapki vo baate 
+Jee aapki vo aadate 
+Jee aapki vo khuaeshe 
+Jee aapki vo muskan 
+Jee aapke vo julfein 
+Me kya kahu 
+Me kya kahu ki aap ho hi itne 
+Me kahena bhul jau ki me bolna bhul jau me dekhna bhul jau ki me khana bhul jau prr aapko roj dekhna kabhi na bhul pau 💖</b>
+</div>
+
+</div>
+
+
+<script>
+
+/* Floating Hearts Generator */
+function createHeart(){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.getElementById("hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+
+
+/* Surprise Message */
+function showMessage(){
+document.getElementById("msg").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
